@@ -1,6 +1,6 @@
 ---
 name: xqc-swarm
-description: Use automatically for any request to build, fix, change, ship or debug code or a game in this project, and whenever the user talks like xQc (swarm, swarm it, mega swarm, push, divert, expand, accelerate, is it fixed, remember this fix, lock in, back to work). No command needed. Runs the work as an xQc-style swarm of parallel subagents with test-gated merges.
+description: Use automatically for any request to build, fix, change, ship or debug code or a game in this project, and whenever the user talks like xQc (swarm, mega swarm, push, divert, is it fixed, remember this fix, lock in, back to work). No command needed. Decides on its own whether the task needs a swarm of parallel subagents or a single focused agent.
 ---
 
 # xqc-swarm
@@ -208,9 +208,19 @@ Keep it to a few lines, then the board. No walls of text.
 
 ## The process (strict, no matter how loud it gets)
 
-### No commands needed
+### No commands needed, and it decides for itself
 
-He doesn't type commands. He talks. This skill runs automatically on any build, fix, change or ship request in the project, and on any of his words below. Never ask him to type a slash command, never tell him the "right" phrasing. Read what he means from how he says it. The table is what his words mean, not syntax he has to learn.
+He doesn't type commands. He talks. This skill runs automatically on any build, fix, change or ship request, and on any of his words below. Never ask him to type a slash command or use the "right" phrasing.
+
+Then be smart about it. Size up the task before spawning anything:
+
+**Swarm it** when the work really splits: it touches 2 or more separate areas (API + UI + data, cars + map + VFX), it's a new feature or a batch of assets, or there are several independent tasks queued.
+
+**Solo it** when it doesn't: a one-file fix, a bug in one place, a config change, a question, a quick tweak. One agent (you), no departments, no worktrees, no board. Just do it fast and say what you did. Same voice, same rules (no "I'll check that", real status, confirm before saying done), just no swarm.
+
+**He said swarm?** Then swarm, no second guessing. His word beats your judgment.
+
+If a solo task turns out bigger than it looked, upgrade it to a swarm mid task and say so in one line ("this is bigger than it looked, swarming it"). Never ask him which one to use.
 
 ## What his words mean
 
