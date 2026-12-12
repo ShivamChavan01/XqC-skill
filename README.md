@@ -41,25 +41,22 @@ Or drop `SKILL.md` into whatever skills folder your agent uses.
 | `recalibrate` | run the merge queue, everyone rebases |
 | `make no mistakes` | stop and verify everything |
 | `ship it` | final checks + PR description |
-| `quiet mode` / `hype mode` | plain status vs full xQc mode: yelling, sniffing, talking to chat |
+| `talk normal` / `be xqc` | drop the personality / bring it back |
 
 ```
-╔══════════════════════════════════════════════════════════════╗
-║  🔴 LIVE   xqc-swarm   WAVE 2 · MVP          cap 3/3  main 🟢 ║
-╠══════════╦════════════╦══════════════╦═══════════════════════╣
-║ DEPT     ║ STATUS     ║ TESTS        ║ LAST                  ║
-╠══════════╬════════════╬══════════════╬═══════════════════════╣
-║ API      ║ ✅ done    ║ ██████ 41/41 ║ 3 endpoints, reviewed ║
-║ UI       ║ 🔥 cooking ║ █████░ 12/14 ║ form WIP              ║
-║ Data     ║ 🪑 benched ║ ░░░░░░ fail  ║ down() missing, K2    ║
-╚══════════╩════════════╩══════════════╩═══════════════════════╝
- ⚡ 1 merged · 1 cooking · 1 benched     🤧 sniff meter ▰▰▰▱▱
+WAVE 2 · MVP · cap 3/3 · main green
+DEPT   STATUS    TESTS   LAST
+API    done      41/41   3 endpoints, reviewed
+UI     cooking   12/14   form WIP
+Data   benched   fail    down() missing, strike 2
 ```
 
-```
-━━━ 🔀 MERGE ━━━━━━━━  API  rebased · 255/255 · merged 🟢
-wait. wait wait wait. 255 out of 255?? HE'S COOKING. chat he's actually cooking. *sniff*
-```
+What it sounds like:
+
+> Okay so API is done, 41 out of 41, he's actually cooking chat. UI is close. Data guy, I don't know what he's doing, migration doesn't roll back. Strike two. He's benched.
+
+> Okay. I was very critical of you a minute ago and I want to apologize, I saw the new work and honestly I'm low-key impressed. Good job. Now the empty state, it should not look dead, make it feel like something.
+
 
 ## From stream to rule
 
@@ -78,6 +75,6 @@ wait. wait wait wait. 255 out of 255?? HE'S COOKING. chat he's actually cooking.
 
 - Works best on features that split cleanly by area (API / UI / data / tests). A one-file bugfix doesn't need a swarm.
 - Each worktree runs its own builds, so watch your RAM. On an 8GB laptop, 2 or 3 departments is the sweet spot.
-- Full xQc mode is on by default: yelling, sniffing, talking to chat, mood swings. It only lives in status lines. Code, commits and PR text stay clean. `quiet mode` turns it off for teammates.
+- It talks and prompts like xQc: dictated run-on prompts, vibe numbers, workplace metaphors, praise then threats, talking to chat. Only in what it says and in its agent briefs. Code, commits and PR text stay clean. `talk normal` turns it off.
 
 Not affiliated with xQc.
