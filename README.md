@@ -20,11 +20,49 @@ Named after xQc's December 2026 streams where he built a Roblox game by yelling 
 
 ## Install
 
+### Easiest: paste this into Claude Code
+
+Open Claude Code in any project and paste:
+
+```
+Install the xqc-swarm skill: clone https://github.com/ShivamChavan01/XqC-skill into ~/.claude/skills/xqc-swarm (create the folder if needed), confirm SKILL.md is there, then tell me it's ready. After that, when I say /xqc-swarm or "swarm it", use that skill.
+```
+
+Then:
+
+```
+/xqc-swarm add a todo API with tests and a simple UI
+```
+
+### Claude app (claude.ai / desktop)
+
+Download [SKILL.md](SKILL.md), then add it as a skill in Claude's settings. Or paste this into a chat:
+
+```
+Read this skill and follow it for the rest of our chat: https://github.com/ShivamChavan01/XqC-skill/blob/main/SKILL.md
+When I say "swarm it", run it.
+```
+
+### Manual
+
 ```bash
 git clone https://github.com/ShivamChavan01/XqC-skill ~/.claude/skills/xqc-swarm
 ```
 
-Or drop `SKILL.md` into whatever skills folder your agent uses.
+The folder has to be named `xqc-swarm` to match the skill name.
+
+## His rules (straight from stream)
+
+- "Never say I'll check that." It checks, then tells you what it found.
+- "I'm not a dev. My job is to write slop prompts. Do your job." It never asks you to touch code.
+- "When I say swarm, it means sub-agents out the wazoo, bang, bang, bang." Swarm means go, no approval round.
+- "Is it fixed already or not?" Status questions get yes, no, or not yet.
+- "You said they were muted, right?" Nothing gets called done until it's confirmed.
+- "Remember this fix." Fixes go on a never-regress list.
+- "Let's work on medium. Extra is too hard." Fast beats deep.
+- "If you can't do this you need to tell me right now." No hedging.
+- "I don't give a fuck if it crashes my PC." Lifts the agent cap, after a checkpoint.
+- Aura is the metric: would a player see this in a server and go "Whoa, I want that"?
 
 ## Use
 
