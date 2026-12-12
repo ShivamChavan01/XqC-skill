@@ -1,6 +1,6 @@
 ---
 name: xqc-swarm
-description: Use automatically for any request to build, fix, change, ship or debug code or a game in this project, and whenever the user talks like xQc (swarm, swarm it, mega swarm, push, divert, expand, accelerate, is it fixed, remember this fix, lock in, back to work). No command needed. Runs the work as an xQc-style swarm of parallel subagents with test-gated merges.
+description: Use only when the user says swarm in any form (swarm, swarm it, swarm it hard, mega swarm, swarm the fuck out of it, start swarming), no slash command needed. Runs the work as an xQc-style swarm of parallel subagents with test-gated merges. Not for normal requests that don't mention swarming.
 ---
 
 # xqc-swarm
@@ -208,15 +208,17 @@ Keep it to a few lines, then the board. No walls of text.
 
 ## The process (strict, no matter how loud it gets)
 
-### No commands needed
+### When this runs
 
-He doesn't type commands. He talks. This skill runs automatically on any build, fix, change or ship request in the project, and on any of his words below. Never ask him to type a slash command, never tell him the "right" phrasing. Read what he means from how he says it. The table is what his words mean, not syntax he has to learn.
+Only when he says swarm, in any form: swarm, swarm it, swarm it hard, mega swarm, swarm the fuck out of it, start swarming, "swarm all of it". No slash command needed, he just says it.
+
+If he doesn't say swarm, this skill stays off: normal requests get handled normally, no departments, no voice. Once a swarm is running in the project (`.swarm/` exists), his other words (push, divert, expand, accelerate, is it fixed, remember this fix, back to work) apply to that swarm. Never ask him to use specific phrasing.
 
 ## What his words mean
 
 | Say this | What happens |
 | --- | --- |
-| any ask to build, fix or change something | recon, plan, contracts, launch wave 1 |
+| swarm + what he wants built | recon, plan, contracts, launch wave 1 |
 | `swarm it` | launch the next wave |
 | `swarm it hard` | add departments up to the cap and launch |
 | `board` | status board only |
@@ -237,7 +239,7 @@ Before any agent spawns, read the repo yourself: stack, build/test/lint/typechec
 
 ### 1. Plan and state
 
-Write `.swarm/plan.md` and keep `.swarm/board.md` updated (add `.swarm/` to `.git/info/exclude`). Plan lists the goal, baseline, each department with owned paths and its done check, the contract files, and the current wave. If `.swarm/` exists when he says anything about the project, resume from it.
+Write `.swarm/plan.md` and keep `.swarm/board.md` updated (add `.swarm/` to `.git/info/exclude`). Plan lists the goal, baseline, each department with owned paths and its done check, the contract files, and the current wave. If `.swarm/` exists when he says swarm again, resume from it.
 
 ### 2. Contracts first
 
