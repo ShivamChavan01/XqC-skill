@@ -6,17 +6,21 @@ You describe what you want built, in plain words. It splits the work across seve
 Nothing gets merged until the tests pass, a second agent has reviewed it, and the game or app has actually been booted.
 When you switch models halfway (Claude to Codex, say), the new one picks up from the repo and keeps going.
 
-Works with Claude Code, Codex, Cursor, Gemini CLI and anything else that reads SKILL.md.
+It's plain instructions in a SKILL.md file, so it isn't tied to one model. It works with any coding agent that loads skills or an AGENTS.md file: Claude Code, Codex, Cursor, Gemini CLI, GitHub Copilot and more. Use whatever model you like behind it.
+
+## xQc-Bench
+
+We turned the overlord rageprompts into a coding-agent benchmark: 38 real bug fixes from 10 Python tools, scored only by the maintainers' hidden tests. A frontier coding agent solved **26 of 38** (pilot, n=38, so don't read it as a ranking). Paper: [bench/xqc-bench.pdf](bench/xqc-bench.pdf). Dataset and scoring script: [bench/](bench/).
 
 ## Install in one line
 
-Open Claude Code and paste:
+Open your coding agent (Claude Code, Codex, Cursor, Gemini CLI, Copilot, whatever you use) and paste:
 
 ```
-Install the xqc-swarm skill from https://github.com/ShivamChavan01/XqC-skill for me, then tell me when it's ready.
+Install the xqc-swarm skill from https://github.com/ShivamChavan01/XqC-skill for me. Clone it into the folder you load skills from, named xqc-swarm, make sure SKILL.md is inside, then tell me when it's ready.
 ```
 
-Restart Claude Code after. That's it. Other tools are further down.
+Restart the agent if the skill doesn't show up. That's it. Exact paths for each agent are further down.
 
 ## Demo
 
@@ -110,27 +114,36 @@ Tested on a small Python grid game, start to finish: a swarm wave, the grief bot
 
 Not tested yet:
 
+- **Other agents.** Every test so far ran on Claude Code. Codex, Cursor, Gemini CLI and Copilot all load the same SKILL.md format going by their docs, but nobody has run a full swarm on them yet.
 - **Roblox.** The skill has notes for Lune and Roblox's cloud Luau runner, but nobody has run it on a real Roblox place yet.
 - **Real parallel agents.** The test ran departments one after another. Real parallel subagents should behave the same, but that's unconfirmed.
 - **Megacook**, clips and visuals, and 120fps on real hardware.
 
 If you try any of these, open an issue with what happened.
 
-## Other ways to install
+## Install for each agent
 
-### Claude Code, longer version
+Most agents now read skills from the same shared folder, `~/.agents/skills`. Clone it there once and Codex, Cursor, Gemini CLI and Copilot CLI all pick it up. Claude Code uses its own folder. The folder has to be named `xqc-swarm` to match the skill name.
+
+| Agent | Install |
+| --- | --- |
+| Claude Code | `git clone https://github.com/ShivamChavan01/XqC-skill ~/.claude/skills/xqc-swarm` |
+| Codex (CLI or app) | `git clone https://github.com/ShivamChavan01/XqC-skill ~/.agents/skills/xqc-swarm` |
+| Cursor | same `~/.agents/skills/xqc-swarm` clone (Cursor also reads `~/.cursor/skills` and `~/.claude/skills`) |
+| Gemini CLI | `gemini skills install https://github.com/ShivamChavan01/XqC-skill.git` |
+| GitHub Copilot CLI | same `~/.agents/skills/xqc-swarm` clone, then `/skills reload` |
+
+For one repo only, clone it into `.agents/skills/xqc-swarm` inside the project (`.claude/skills/xqc-swarm` for Claude Code).
+
+Tested so far on Claude Code only. If you run it on another agent, open an issue and say what happened, good or bad.
+
+### Make it trigger reliably
+
+Skills load from their description, so the swarm words usually pull it in by themselves. To be sure, add this line to your agent's instructions file (`CLAUDE.md` for Claude Code, `AGENTS.md` for Codex, Cursor and Copilot, `GEMINI.md` for Gemini CLI):
 
 ```
-Install the xqc-swarm skill: clone https://github.com/ShivamChavan01/XqC-skill into ~/.claude/skills/xqc-swarm, confirm SKILL.md is there, then add this line to ~/.claude/CLAUDE.md: "Use the xqc-swarm skill when I talk like xQc, say swarm, rageprompt, or ask for a swarm handover. Once it is on in a conversation, keep it on for everything I ask to build or fix there." Tell me when it's ready.
+Use the xqc-swarm skill when I talk like xQc, say swarm, rageprompt, or ask for a swarm handover. Once it is on in a conversation, keep it on for everything I ask to build or fix there.
 ```
-
-### Codex (CLI or app)
-
-```
-Install this skill for me: clone https://github.com/ShivamChavan01/XqC-skill into ~/.agents/skills/xqc-swarm (also copy it to ~/.codex/skills/xqc-swarm if that folder exists), make sure SKILL.md is inside, then add this line to ~/.codex/AGENTS.md: "Use the xqc-swarm skill when I talk like xQc, say swarm, rageprompt, or ask for a swarm handover." Tell me when it's ready and remind me to restart Codex.
-```
-
-For one repo only, clone it into `.agents/skills/xqc-swarm` inside the project. Restart Codex if it doesn't show up in `/skills`.
 
 ### Claude app (claude.ai or desktop)
 
@@ -140,21 +153,13 @@ Download this repo as a zip (Code, then Download ZIP) and upload the whole zip a
 Read this skill and follow it for the rest of our chat: https://github.com/ShivamChavan01/XqC-skill/blob/main/SKILL.md
 ```
 
-### Cursor, Gemini CLI, anything else
+### Anything else
 
-Clone the repo somewhere, then add this line to your project's `AGENTS.md` (or `GEMINI.md`, or a Cursor rule):
+If your agent doesn't do skills at all, clone the repo somewhere and add this line to whatever instructions file it reads (`AGENTS.md`, a rules file, a system prompt):
 
 ```
 Follow the instructions in path/to/xqc-swarm/SKILL.md when I say swarm, rageprompt, or ask for a swarm handover.
 ```
-
-### Manual
-
-```bash
-git clone https://github.com/ShivamChavan01/XqC-skill ~/.claude/skills/xqc-swarm
-```
-
-The folder has to be named `xqc-swarm` to match the skill name.
 
 ## His rules (straight from stream)
 

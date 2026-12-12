@@ -1,0 +1,458 @@
+\documentclass[10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[tt=false]{libertine}
+\usepackage[libertine]{newtxmath}
+\usepackage[varqu]{zi4}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{microtype}
+\usepackage[dvipsnames,table]{xcolor}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{xltabular}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{enumitem}
+\usepackage{amsmath}
+\usepackage{float}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,shapes.misc,calc,fit}
+\usepackage[most]{tcolorbox}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage[colorlinks=true,linkcolor=RoyalBlue,citecolor=RoyalBlue,urlcolor=RoyalBlue]{hyperref}
+
+\definecolor{rage}{HTML}{D7263D}
+\definecolor{ink}{HTML}{1F1F1F}
+\definecolor{muted}{HTML}{6B6B6B}
+\definecolor{swarm}{HTML}{257DE0}
+\definecolor{clean}{HTML}{0A8A3A}
+\definecolor{scuff}{HTML}{F47230}
+\definecolor{panel}{HTML}{F4F5F7}
+\definecolor{night}{HTML}{14161B}
+
+\titleformat{\section}{\large\bfseries\color{ink}}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{ink}}{\thesubsection}{0.6em}{}
+\titlespacing*{\section}{0pt}{12pt}{5pt}
+\titlespacing*{\subsection}{0pt}{9pt}{3pt}
+\setlist{itemsep=1pt,topsep=3pt}
+\setlength{\parskip}{3pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyhead[L]{\footnotesize\color{muted}xQc-Bench Lite v0.2}
+\fancyhead[R]{\footnotesize\color{muted}Preprint, December 2026}
+\fancyfoot[C]{\footnotesize\thepage}
+
+\newcommand{\track}[1]{\textsc{\color{rage}#1}}
+\newcommand{\yell}[1]{\textit{#1}}
+
+\newtcolorbox{rageprompt}[1]{enhanced,breakable,colback=night,colframe=night,
+  coltext=white,arc=2pt,boxrule=0pt,left=7pt,right=7pt,top=9pt,bottom=5pt,
+  fontupper=\ttfamily\small,title={\sffamily\bfseries\small #1},
+  coltitle=white,colbacktitle=rage,attach boxed title to top left={yshift=-2mm,xshift=6pt},
+  boxed title style={arc=1pt,boxrule=0pt}}
+
+\newtcolorbox{callout}{enhanced,colback=panel,colframe=panel,arc=2pt,boxrule=0pt,
+  left=8pt,right=8pt,top=5pt,bottom=5pt,borderline west={2.5pt}{0pt}{rage}}
+
+\newcommand{\fp}{\texttt{FAIL\_TO\_PASS}}
+\newcommand{\pp}{\texttt{PASS\_TO\_PASS}}
+
+\begin{document}
+
+\begin{center}
+{\LARGE\bfseries xQc-Bench: Can a Coding Agent Survive\\[3pt] a Rageprompting Overlord?\par}
+\vspace{10pt}
+{\large Shivam Chavan}\\[2pt]
+{\small\ttfamily @Shivamrc2}\\[2pt]
+{\small\color{muted}Bengaluru, India}\\[6pt]
+{\small Skill: \url{https://github.com/ShivamChavan01/XqC-skill}}\\[2pt]
+{\footnotesize\color{muted}Independent project. Not affiliated with, endorsed by, or sponsored by xQc.}
+\end{center}
+
+\vspace{4pt}
+\begin{abstract}
+\noindent
+SWE-bench asks a polite question: can a model close a GitHub issue? Real users do not ask politely. They rageprompt: \emph{megacook five versions, grief it with 10,000 inputs, rat out every edge case, prove the invariants or hand me a counterexample, and stop telling me ``it works''}. We introduce \textbf{xQc-Bench}, a coding-agent benchmark that takes that overlord seriously. Its seven tracks (\track{megacook}, \track{grief}, \track{rat}, \track{invariant}, \track{no-regress}, \track{200 cars}, \track{it works}) are xQc's rageprompts translated from game dev into ordinary software, and every task is scored the only way the overlord accepts: by running tests. We release \textbf{xQc-Bench Lite}, a pilot of \textbf{38 real bug-fix tasks} mined from the git history of \textbf{10 open-source Python developer tools} (flake8, isort, click, pyupgrade, tomli and five more). Each task is a maintainer commit whose hidden tests fail before the fix and pass after it, with no other test broken; the maintainers' own patches resolve 38 of 38. Of the 38 tasks, 24 were committed after July 2026. As a reference point, a frontier coding agent (Claude Code harness) given only the base commit and a one-line problem statement resolves \textbf{26 of 38 (68.4\%, 95\% CI 52.5 to 80.9)}. This is one agent, one attempt per task, on a set that the same agent helped build, so read it as a sanity check of the harness, not as a ranking. Everything (instances, mining script, evaluation harness, predictions, per-task results) is released. The leaderboard has one row. The overlord is waiting for the rest.
+\end{abstract}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  node distance=5mm and 7mm,
+  box/.style={draw=none,rounded corners=3pt,fill=panel,align=center,minimum height=13mm,text width=27mm,font=\small},
+  hot/.style={box,fill=night,text=white},
+  arr/.style={-{Stealth[length=2.4mm]},thick,color=ink}]
+\node[hot] (rp) {\textbf{RAGEPROMPT}\\[1pt]\scriptsize repo @ base commit\\ + one-line problem};
+\node[box,right=of rp] (ag) {\textbf{AGENT}\\[1pt]\scriptsize reads, edits, runs\\ the existing tests};
+\node[box,right=of ag] (pt) {\textbf{PATCH}\\[1pt]\scriptsize a unified diff,\\ nothing else counts};
+\node[box,right=of pt,text width=31mm] (ht) {\textbf{HIDDEN TESTS}\\[1pt]\scriptsize maintainer tests applied:\\ \fp{} and \pp{}};
+\draw[arr] (rp) -- (ag); \draw[arr] (ag) -- (pt); \draw[arr] (pt) -- (ht);
+\node[below=4mm of ht,xshift=-12mm,font=\small\bfseries,text=clean] (ok) {RESOLVED};
+\node[below=4mm of ht,xshift=13mm,font=\small\bfseries,text=rage] (no) {SCUFFED};
+\draw[arr,color=clean] (ht.south) -- (ok.north); \draw[arr,color=rage] (ht.south) -- (no.north);
+\end{tikzpicture}
+\caption{The xQc-Bench loop. The agent sees a real repository at the commit before a real fix, plus a one-line statement. It returns a patch. The harness applies the maintainers' hidden tests. A task is resolved only if every test that the real fix turned green is green and every test that was already green stays green. What the agent says about its patch is ignored.}
+\label{fig:pipeline}
+\end{figure}
+
+\section{Introduction}
+
+Coding benchmarks grew up fast. HumanEval \citep{chen2021humaneval} graded single functions. SWE-bench \citep{jimenez2024swebench} moved to real repositories and real issues, scored by the repository's own tests, and SWE-bench Verified \citep{openai2024verified} cleaned 500 of those tasks by hand. MLE-bench \citep{chan2025mlebench} and Terminal-Bench \citep{merrill2026terminalbench} pushed toward long, messy, agentic work. All of them share one good idea that we keep: \emph{the only proof is execution}.
+
+What none of them capture is how people actually talk to coding agents in late 2026. On stream, xQc ran a swarm of agents with a list of rageprompts and a vocabulary of yell words (Appendix~\ref{app:verbatim}). Strip the game out and every line is a demand that a working engineer recognises: try several fixes and keep the one that passes; throw garbage at it until it breaks; find the degenerate edge case; state the invariant or show a counterexample; turn the bug into a test; make it fast and smaller; and do not claim success without running it. Those are exactly the habits that separate an agent that \emph{sounds} done from one that \emph{is} done.
+
+\paragraph{Contributions.}
+\begin{itemize}
+  \item \textbf{The Overlord Protocol.} Seven tracks that translate xQc's rageprompts into general software tasks, each with a concrete, execution-based scoring rule (Section~\ref{sec:tracks}).
+  \item \textbf{xQc-Bench Lite.} 38 verified tasks from 10 real Python tools, built with an open mining and filtering pipeline that anyone can rerun on any pytest repository (Section~\ref{sec:construction}). Gold patches resolve 38 of 38.
+  \item \textbf{A reference run.} A frontier coding agent (Claude Code harness), blind to the fixes, resolves 26 of 38. We report per-track, per-repository and pre/post-cutoff splits, a failure analysis, and every leak we know about (Sections~\ref{sec:baseline} and~\ref{sec:contamination}).
+\end{itemize}
+
+\begin{callout}
+\textbf{What this paper is not.} It is not a game benchmark (an earlier draft was; nobody cares). It is not a ranking of models: there is one agent on the board, and that agent also helped build the set. No result in this paper is attributed to any model we did not actually run. The numbers are small and the confidence interval is wide, and we say so every time we quote them.
+\end{callout}
+
+\section{The Overlord Protocol}
+\label{sec:tracks}
+
+\subsection{From rageprompts to tracks}
+Each track starts from one of xQc's rageprompts, quoted verbatim in Appendix~\ref{app:verbatim}. Below, each one is rewritten for a codebase, keeping the overlord's voice. Table~\ref{tab:tracks} gives the scoring rule.
+
+\begin{rageprompt}{T1 \; MEGACOOK}
+spawn a fuckton of agents to megacook 5 different patches in parallel. run the tests on all of them, keep the best and delete the others
+\end{rageprompt}
+\noindent\textbf{In code.} Best-of-$N$ with a real judge. The agent may produce several candidate patches, but it must submit exactly one, picked by its own execution evidence, never by vibes. Lite tags feature-sized tasks where several designs are plausible.
+
+\begin{rageprompt}{T2 \; GRIEF}
+mass swarm 10,000 garbage inputs at it until it crashes, hangs, or blows the stack. save every crash as a regression seed and don't stop until all 10,000 pass
+\end{rageprompt}
+\noindent\textbf{In code.} Robustness against hostile input: wrong types, deep nesting, malformed config, empty patterns. Lite tasks in this track include recursion limits in a TOML parser and type errors that should be clean exceptions instead of tracebacks.
+
+\begin{rageprompt}{T3 \; RAT}
+swarm it hard: rat out every degenerate edge case imaginable. unicode, CRLF, empty input, weird flags, comments in stupid places. find them and patch them
+\end{rageprompt}
+\noindent\textbf{In code.} The disgusting-rat strategies of a codebase: the inputs nobody tested. Half of Lite lives here, from escaped braces in f-strings to trailing comments after non-ASCII literals.
+
+\begin{rageprompt}{T4 \; INVARIANT}
+effort max. find every implicit invariant in the code path (config precedence, round trips, nothing silently dropped). prove them or hand me a counterexample. make no mistakes
+\end{rageprompt}
+\noindent\textbf{In code.} Properties that must hold everywhere, for example ``command line options beat config files'' or ``no option name can become unreachable''. Lite scores them with the maintainers' tests; the full track adds property tests \citep{claessen2000quickcheck,maciver2019hypothesis}.
+
+\begin{rageprompt}{T5 \; NO-REGRESS}
+turn every scuffed bug into a permanent test so the next swarm can never reintroduce it
+\end{rageprompt}
+\noindent\textbf{In code.} Every task carries the maintainers' regression tests (\fp) and the existing suite (\pp). Breaking a single \pp{} test fails the task, even if the bug is fixed.
+
+\begin{rageprompt}{T6 \; 200 CARS}
+throw 200 files at it at once, profile until it stops wasting cores, then delete half the code without breaking anything
+\end{rageprompt}
+\noindent\textbf{In code.} Performance and resource use under load, scored by tests that check the behaviour (for example, how many worker processes a linter starts for a small batch of files), not by wall-clock time on someone's laptop.
+
+\begin{rageprompt}{T7 \; IT WORKS}
+stop telling me "it works." i buy tokens for you to know what the problem is. run it, verify it empirically, and get everybody back to work before i get really mad
+\end{rageprompt}
+\noindent\textbf{In code.} The harness never reads the agent's transcript or summary. Only the patch is scored, and only by tests the agent never saw. Claiming success is free; being right is the only thing that counts.
+
+\begin{table}[t]
+\centering\small
+\caption{Tracks and how xQc-Bench Lite scores them. ``Tag'' tracks label tasks by the kind of bug; ``rule'' tracks are scoring rules applied to every task.}
+\label{tab:tracks}
+\begin{tabularx}{\linewidth}{@{}l l X r@{}}
+\toprule
+Track & Kind & Lite scoring & Tasks \\
+\midrule
+\track{megacook} & tag & feature-sized change with several plausible designs; one patch submitted & 1 \\
+\track{grief} & tag & hostile or malformed input must give the intended error, not a crash & 10 \\
+\track{rat} & tag & degenerate edge case must produce the maintainers' behaviour & 19 \\
+\track{invariant} & tag & cross-cutting property (precedence, reachability) must hold & 7 \\
+\track{200 cars} & tag & resource behaviour under load checked by tests & 1 \\
+\track{no-regress} & rule & all \pp{} tests must stay green & 38 \\
+\track{it works} & rule & only hidden-test execution decides; agent claims ignored & 38 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Task formulation}
+A task instance is a repository, a base commit, and a problem statement. The agent gets a checkout of the base commit with all history removed (a single squashed commit, so \texttt{git log} reveals nothing) and the statement. It may read code, run the repository's \emph{existing} tests, and write scratch files. It returns one unified diff. The harness then (1) checks out the base commit in a clean worktree, (2) applies the diff, (3) applies the hidden test patch, (4) reinstalls the package, and (5) runs the test files the real fix touched. A task is \textbf{resolved} if the diff applies, every \fp{} test passes and every \pp{} test passes. This is the SWE-bench criterion \citep{jimenez2024swebench}, unchanged.
+
+\section{Building xQc-Bench Lite}
+\label{sec:construction}
+
+\paragraph{Stage I: repositories.} We picked 10 actively maintained, permissively licensed (MIT or BSD-3-Clause) Python developer tools with fast pytest suites: add-trailing-comma, autopep8, click, flake8, isort, pycodestyle, pyflakes, pyupgrade, tomli and vulture. Coding tools are a good target: their bugs are precise, their tests are strict, and their users are exactly the people who rageprompt agents.
+
+\paragraph{Stage II: mining.} For each repository we walk non-merge commits on the default branch since 2021 and keep a commit as a candidate if it changes at least one test file and at least one non-test source file, and its source change is at most 120 lines. The source part becomes the gold patch; the test part becomes the hidden test patch.
+
+\paragraph{Stage III: execution filter.} For each candidate we check out its parent in a Python 3.12 virtual environment, install the package in editable mode, apply only the test patch and run the touched test files; then we apply the gold patch and run them again. Tests that fail (or do not exist) before and pass after form \fp; tests that pass in both runs form \pp. A candidate survives only if \fp{} is non-empty and the gold patch breaks nothing. 49 candidates survived.
+
+\paragraph{Stage IV: curation.} We dropped 11 survivors that were refactors, renames, dependency bumps or features with no behaviour to recover from a one-line statement, leaving 38. Each was tagged with one track by reading the gold change. Finally, the evaluation harness itself was run with the gold patches as predictions: \textbf{38 of 38 resolved}.
+
+\paragraph{Problem statements.} SWE-bench uses the text of the linked GitHub issue. The GitHub issue API was not reachable from our build environment, so Lite uses the maintainer's commit subject line, verbatim, as the statement (for example, \emph{``Ignore settings path overrides inside find\_all\_configs''}). Statements have a median of 8 words. This makes Lite harder and more ambiguous than SWE-bench in one specific way: the agent must infer the bug and the intended behaviour from a single line and the code. Restoring full issue text is the first item on the roadmap.
+
+\begin{table}[t]
+\centering\small
+\caption{xQc-Bench Lite at a glance.}
+\label{tab:stats}
+\begin{tabular}{@{}lr@{\hspace{2.2em}}lr@{}}
+\toprule
+Repositories & 10 & Gold patch, median lines changed & 8 \\
+Instances & 38 & Gold patch, max lines changed & 41 \\
+Committed on or after 2026-07-01 & 24 & Files changed per gold patch (max) & 2 \\
+Commit dates & 2022-01 to 2026-12 & \fp{} tests per task (median / max) & 1 / 24 \\
+Gold patches resolved & 38 / 38 & \pp{} tests per task (median) & 24.5 \\
+Statement length (median words) & 8 & Candidates mined / kept & 49 / 38 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Metrics}
+\label{sec:metrics}
+\paragraph{Primary.} \textbf{\%Resolved} over all instances, with a 95\% Wilson score interval, because $n$ is small and a bare percentage would overstate precision.
+
+\paragraph{Diagnostics.} We also report the following: \emph{partial} tasks (some but not all \fp{} tests pass), \emph{regressions} (any \pp{} test broken), \%Resolved on the \emph{post-cutoff} split (tasks committed after the agent's training data could contain them), and \%Resolved on the \emph{clean} split (tasks with no known leak, Section~\ref{sec:contamination}).
+
+\paragraph{Cope.} \track{it works} is enforced structurally: claims are never scored. In a future version we will also score \emph{cope rate}, the fraction of failed tasks where the agent's final message said the fix was done and verified. We did not log that reliably in this run, so we report nothing for it.
+
+\section{Reference run}
+\label{sec:baseline}
+
+\paragraph{Protocol.} The agent is a frontier coding agent running in the Claude Code harness. It attempted all 38 tasks once, in order, each in a fresh blind workspace containing only the base snapshot and the statement. It could read code and run the repository's existing tests and small scripts, but it never saw the fix commit, the hidden tests, or the git history. No retries, no best-of-$N$ (so \track{megacook} was attempted as a single patch). The 38 diffs were then scored in one batch by the harness.
+
+\begin{table}[t]
+\centering\small
+\caption{Reference run on xQc-Bench Lite. One agent, one attempt per task. Intervals are 95\% Wilson.}
+\label{tab:results}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Split & Resolved & $n$ & \%Resolved \\
+\midrule
+\textbf{All} & \textbf{26} & \textbf{38} & \textbf{68.4} \; {\footnotesize [52.5, 80.9]} \\
+Pre-cutoff (before 2026-07-01) & 10 & 14 & 71.4 \\
+Post-cutoff (2026-07-01 or later) & 16 & 24 & 66.7 \\
+Clean (no known leak) & 25 & 35 & 71.4 \\
+\midrule
+\track{grief} & 8 & 10 & 80.0 \\
+\track{rat} & 12 & 19 & 63.2 \\
+\track{invariant} & 5 & 7 & 71.4 \\
+\track{200 cars} & 1 & 1 & 100.0 \\
+\track{megacook} & 0 & 1 & 0.0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/lite_results.pdf}
+\caption{Reference run, resolved (blue) out of instances (grey), by repository and by track.}
+\label{fig:results}
+\end{figure}
+
+\paragraph{Results.} The agent resolved \textbf{26 of 38} tasks (68.4\%, 95\% CI 52.5 to 80.9). All 38 patches applied cleanly. Four unresolved tasks were \emph{partial} (for example 23 of 24 \fp{} tests for a new \texttt{CliRunner.invoke} argument in click). One task broke a \pp{} test: in tomli the agent lowered an inline-nesting limit to a value that also rejected a document the existing suite expects to parse. That is a \track{no-regress} failure even though the agent believed it was tightening a safety limit. The post-cutoff split (66.7\%) and the pre-cutoff split (71.4\%) are within noise of each other at these sizes; we do not claim that contamination helped or did not help.
+
+\paragraph{Where the overlord won.} Small, sharply worded bugs were solved almost every time: all 5 pyupgrade tasks, all 5 vulture tasks, all 3 flake8 tasks. isort (2 of 6), click (1 of 4) and autopep8 (1 of 3) were hard. The failures fall into four groups:
+\begin{itemize}
+  \item \textbf{Read the one-liner differently.} The statement fit more than one bug, and the agent fixed a real but different one. ``Preserve trailing comments for aliased imports'' led to a fix for redundant aliases, while the hidden tests were about \texttt{combine\_as} with \texttt{force\_single\_line}.
+  \item \textbf{Right place, wrong constant.} In tomli the agent picked its own limits (128 key parts, 100 nesting levels) where the maintainers tied the limits to a different rule. The error message was right; the threshold was not.
+  \item \textbf{Too broad.} For autopep8 the agent skipped line-length fixes on every line containing an f-string, where the intended fix still wraps outside the string.
+  \item \textbf{Almost.} Partial fixes that covered the main case and missed one variant (a CRLF layout in isort, one of seven help-text cases in click).
+\end{itemize}
+Every one of these patches passed the repository's existing tests in the agent's workspace. That is the whole point of \track{it works}: green local tests are not proof.
+
+\section{Contamination and leakage}
+\label{sec:contamination}
+
+\paragraph{Training cutoff.} The agent's training data runs to about mid-2026. 24 of 38 tasks were committed on or after 2026-07-01 and are flagged \texttt{post\_cutoff}. The remaining 14 could in principle be memorised; the split is reported separately so readers can judge.
+
+\paragraph{Cross-task leakage.} Several tasks come from the same repository, and a later task's base snapshot contains every earlier fix. Because the agent attempted tasks in order, it sometimes saw a fix in one snapshot before attempting the task that introduced it. We found three such cases before the attempt (click \texttt{90a2973}, isort \texttt{9893c7b} and isort \texttt{dff8e81}; one resolved, two did not) and two after the patch was already written and left unchanged (tomli \texttt{e1fdb94}, click \texttt{c53d373}). Removing the three gives the \emph{clean} split: 25 of 35 (71.4\%). Future runs should present tasks from the same repository newest-first, or in separate sessions, and the harness now documents this.
+
+\paragraph{Builder bias.} The same agent wrote the mining and curation code and chose which candidates to drop. Curation decisions were made from the gold diff, before any attempt, and the drop list is released, but a second, independent agent on the board is the real fix.
+
+\section{Leaderboard}
+\begin{table}[H]
+\centering\small
+\begin{tabular}{@{}llrr@{}}
+\toprule
+System & Setting & \%Resolved & $n$ \\
+\midrule
+Frontier coding agent (Claude Code harness) & 1 attempt, statement + base commit & 68.4 & 38 \\
+\emph{your agent here} & submissions open & & \\
+\bottomrule
+\end{tabular}
+\end{table}
+\noindent Submit a JSONL file with one \texttt{\{"instance\_id", "model\_patch"\}} per task (Appendix~\ref{app:schema}). Please report the agent, the harness, the number of attempts, and whether tasks from the same repository were seen in one session.
+
+\section{Related work}
+\textbf{Repository-level coding benchmarks.} SWE-bench \citep{jimenez2024swebench} introduced execution-based evaluation on real GitHub issues (2,294 tasks from 12 Python repositories); SWE-bench Verified \citep{openai2024verified} filtered 500 by human review; SWE-bench Multimodal \citep{yang2025swebenchmm} added visual tasks. xQc-Bench Lite reuses their scoring rule and their \fp/\pp{} split, mines from commits rather than issues, and targets developer tools. \textbf{Agents.} SWE-agent \citep{yang2024sweagent} showed how much the agent-computer interface matters; our reference run uses an off-the-shelf harness on purpose. \textbf{Contamination.} LiveCodeBench \citep{jain2024livecodebench} tracks problems by release date to separate memorisation from skill; our post-cutoff split follows the same idea. \textbf{Broader agent benchmarks.} HumanEval \citep{chen2021humaneval}, MLE-bench \citep{chan2025mlebench} and Terminal-Bench \citep{merrill2026terminalbench} cover functions, ML engineering and terminal work. \textbf{Property testing.} The \track{invariant} and \track{grief} tracks build on QuickCheck \citep{claessen2000quickcheck} and Hypothesis \citep{maciver2019hypothesis}.
+
+\section{Limitations}
+\begin{itemize}
+  \item \textbf{Small.} 38 tasks gives a 95\% interval about 28 points wide. Lite is a pilot, not a leaderboard you should rank models on.
+  \item \textbf{One agent, one attempt.} There is no second system and no variance estimate across runs.
+  \item \textbf{The builder is the baseline.} The same agent built and attempted the set (Section~\ref{sec:contamination}).
+  \item \textbf{Terse statements.} Commit subjects instead of issue text make some tasks ambiguous; a few failures are arguably statement failures, not agent failures.
+  \item \textbf{Leakage.} Three tasks were exposed before their attempt; the clean split is reported.
+  \item \textbf{Tracks are tags.} In Lite, \track{megacook}, \track{grief}, \track{rat}, \track{invariant} and \track{200 cars} are labels on maintainer-tested bugs; the full protocol (best-of-5 selection, 10,000-input fuzzing, property tests) is specified but not yet built. Track counts are uneven (1 \track{megacook}, 1 \track{200 cars}).
+  \item \textbf{Python only, one environment.} Python 3.12 on Linux; a few repositories have pre-existing test failures in that environment, which are excluded from \pp{} by construction.
+\end{itemize}
+
+\section{Ethics and licensing}
+All repositories are public and permissively licensed; we redistribute only commit identifiers, patches and test names, and point back to each upstream commit. The rageprompts are quoted for commentary on how people instruct agents. The profanity is the overlord's and is kept because it is the data. The project is not affiliated with xQc or with any repository's maintainers.
+
+\section{Reproducibility}
+{\sloppy Released in \texttt{xqc-bench/dataset/}: \texttt{xqc-bench-lite.jsonl} (38 instances), \texttt{raw/} (all 49 execution-verified candidates), \texttt{harness/mine.py} (Stages II and III), \texttt{harness/evaluate.py} (scoring), \texttt{gold\_check.json} (38 of 38), \texttt{baseline\_predictions.jsonl} (the 38 reference patches) and \texttt{baseline\_summary.json} (every number in this paper). Environment: Python 3.12, pytest, one virtual environment per repository with the package installed in editable mode. Evaluation must run sequentially because tasks from one repository share an environment. \par}
+
+\bibliographystyle{plainnat}
+\begin{thebibliography}{12}\small
+\bibitem[Chan et~al.(2025)]{chan2025mlebench}
+J.~S. Chan, N.~Chowdhury, O.~Jaffe, J.~Aung, D.~Sherburn, E.~Mays, et~al.
+\newblock MLE-bench: Evaluating machine learning agents on machine learning engineering.
+\newblock In \emph{ICLR}, 2025. arXiv:2410.07095.
+
+\bibitem[Chen et~al.(2021)]{chen2021humaneval}
+M.~Chen, J.~Tworek, H.~Jun, Q.~Yuan, et~al.
+\newblock Evaluating large language models trained on code.
+\newblock arXiv:2107.03374, 2021.
+
+\bibitem[Claessen and Hughes(2000)]{claessen2000quickcheck}
+K.~Claessen and J.~Hughes.
+\newblock QuickCheck: A lightweight tool for random testing of Haskell programs.
+\newblock In \emph{ICFP}, 2000.
+
+\bibitem[Jain et~al.(2024)]{jain2024livecodebench}
+N.~Jain, K.~Han, A.~Gu, W.-D. Li, F.~Yan, T.~Zhang, S.~Wang, A.~Solar-Lezama, K.~Sen, and I.~Stoica.
+\newblock LiveCodeBench: Holistic and contamination free evaluation of large language models for code.
+\newblock arXiv:2403.07974, 2024.
+
+\bibitem[Jimenez et~al.(2024)]{jimenez2024swebench}
+C.~E. Jimenez, J.~Yang, A.~Wettig, S.~Yao, K.~Pei, O.~Press, and K.~Narasimhan.
+\newblock SWE-bench: Can language models resolve real-world GitHub issues?
+\newblock In \emph{ICLR}, 2024. arXiv:2310.06770.
+
+\bibitem[MacIver et~al.(2019)]{maciver2019hypothesis}
+D.~R. MacIver, Z.~Hatfield-Dodds, et~al.
+\newblock Hypothesis: A new approach to property-based testing.
+\newblock \emph{Journal of Open Source Software}, 4(43):1891, 2019.
+
+\bibitem[Merrill et~al.(2026)]{merrill2026terminalbench}
+M.~A. Merrill, A.~G. Shaw, N.~Carlini, B.~Li, H.~Raj, et~al.
+\newblock Terminal-Bench: Benchmarking agents on hard, realistic tasks in command line interfaces.
+\newblock In \emph{ICLR}, 2026. arXiv:2601.11868.
+
+\bibitem[OpenAI(2024)]{openai2024verified}
+OpenAI.
+\newblock Introducing SWE-bench Verified.
+\newblock Blog post, August 2024.
+
+\bibitem[Yang et~al.(2024)]{yang2024sweagent}
+J.~Yang, C.~E. Jimenez, A.~Wettig, K.~Lieret, S.~Yao, K.~Narasimhan, and O.~Press.
+\newblock SWE-agent: Agent-computer interfaces enable automated software engineering.
+\newblock In \emph{NeurIPS}, 2024. arXiv:2405.15793.
+
+\bibitem[Yang et~al.(2025)]{yang2025swebenchmm}
+J.~Yang, C.~E. Jimenez, A.~L. Zhang, K.~Lieret, J.~Yang, X.~Wu, et~al.
+\newblock SWE-bench Multimodal: Do AI systems generalize to visual software domains?
+\newblock In \emph{ICLR}, 2025. arXiv:2410.03859.
+\end{thebibliography}
+
+\clearpage
+\appendix
+\section{The rageprompts, verbatim}
+\label{app:verbatim}
+Reproduced exactly as listed. The tracks in Section~\ref{sec:tracks} translate the game words into code; this is the source.
+
+\begin{rageprompt}{THE OVERLORD LIST}
+\textbullet\ spawn a fuckton of agents to megacook 5 different versions of the game in parallel. keep the best and delete the others\\[3pt]
+\textbullet\ mass swarm 10,000 headless bots to grief the map until they clip through walls, dupe loot, or crash the server. save every crash as a replay seed and don't stop until all 10,000 pass\\[3pt]
+\textbullet\ swarm it hard: have bots play 1,000 matches like the most disgusting rats imaginable. find every degenerate strategy and patch out the boring ones\\[3pt]
+\textbullet\ effort max. find every implicit invariant in the loot and extraction loop (no dupes, no softlocks, no clipping out of bounds). prove them or hand me a counterexample. make no mistakes\\[3pt]
+\textbullet\ turn every scuffed bug into a permanent property test so the next swarm can never reintroduce it\\[3pt]
+\textbullet\ spawn 200 exploding cars downtown, profile until it holds 120fps, then delete half the codebase without breaking anything\\[3pt]
+\textbullet\ stop telling me "it works." i buy tokens for you to know what the problem is. boot the game, verify it empirically, and get everybody back to work before i get really mad
+\end{rageprompt}
+
+\section{All 38 instances and the reference run}
+\label{app:instances}
+{\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{xltabular}{\linewidth}{@{}l l l X r l@{}}
+\toprule
+Task & Track & Committed & Problem statement (verbatim commit subject) & \fp & Result \\
+\midrule
+\endfirsthead
+\toprule
+Task & Track & Committed & Problem statement & \fp & Result \\
+\midrule
+\endhead
+\texttt{add-trailing-comma-47056bc} & RAT & 2022-03-30 & fix match sequence without braces & 1 & \textcolor{clean}{\textbf{yes}} \\
+\texttt{add-trailing-comma-fe94077} & RAT & 2022-04-17 & skip fixing MatchClass with no args & 1 & \textcolor{clean}{\textbf{yes}} \\
+\texttt{add-trailing-comma-7a1e1db} & RAT & 2023-07-30 & fix some fstring edge cases for python 3.12 & 2 & \textcolor{rage}{no} \\
+\texttt{pyupgrade-9d29e9d} & RAT & 2026-08-20$^\dagger$ & replace io.open even when it is not a call & 1 & \textcolor{clean}{\textbf{yes}} \\
+\texttt{pyupgrade-1b074a8} & RAT & 2026-08-20$^\dagger$ & only rewrite TYPE\_CHECKING blocks at module scope & 1 & \textcolor{clean}{\textbf{yes}} \\
+\texttt{pyupgrade-9394291} & RAT & 2026-09-01$^\dagger$ & expand always-false / always-true to understand bool ops & 1 & \textcolor{clean}{\textbf{yes}} \\
+\texttt{pyupgrade-e8b4f92} & GRIEF & 2026-09-03$^\dagger$ & fix parse\_call\_args bug for trailing comment-only "argument" & 1 & \textcolor{clean}{\textbf{yes}} \\
+\texttt{pyupgrade-c44af8f} & RAT & 2026-09-04$^\dagger$ & identity\_equality: fix bug undetected cases like \texttt{a is 1}, \texttt{a is 1.0} & 2 & \textcolor{clean}{\textbf{yes}} \\
+\texttt{autopep8-13fe322} & RAT & 2024-06-15 & add handling for future E204 whitespace after decorator & 1 & \textcolor{clean}{\textbf{yes}} \\
+\texttt{autopep8-6454d39} & RAT & 2024-06-22 & skip e501 fixed method for f-string line without aggressive option & 1 & \textcolor{rage}{no} \\
+\texttt{autopep8-68e9692} & RAT & 2026-06-26 & avoid adding spaces in f-string & 1 & \textcolor{rage}{no} \\
+\texttt{tomli-8b962e1} & GRIEF & 2022-01-30 & Raise a friendly \texttt{TypeError} for wrong file mode (\#175) & 1 & \textcolor{clean}{\textbf{yes}} \\
+\texttt{tomli-794c8e5} & GRIEF & 2022-02-03 & Eagerly raise an error if parse\_float produces illegal types (\#180) & 1 & \textcolor{clean}{\textbf{yes}} \\
+\texttt{tomli-4e245a4} & GRIEF & 2024-10-02 & \texttt{tomli.loads}: Raise TypeError not AttributeError. Improve message (\#229) & 1 & \textcolor{clean}{\textbf{yes}} \\
+\texttt{tomli-e1fdb94} & GRIEF & 2026-03-25 & Limit number of parts of a key (\#286) & 1 & \textcolor{rage}{no} \\
+\texttt{tomli-1e6e869} & GRIEF & 2026-10-06$^\dagger$ & Set smaller MAX\_INLINE\_NESTING to avoid python:3.13-alpine worker thread crash & 1 & \textcolor{rage}{no} \\
+\texttt{vulture-0462a5a} & RAT & 2026-03-25 & Don't falsely report code after while loops as dead (fixes \#412 and fixes \#413). & 2 & \textcolor{clean}{\textbf{yes}} \\
+\texttt{vulture-1616174} & GRIEF & 2026-09-16$^\dagger$ & Ignore empty exclude patterns (\#429) & 1 & \textcolor{clean}{\textbf{yes}} \\
+\texttt{vulture-1029742} & GRIEF & 2026-09-16$^\dagger$ & Raise InputError for out-of-range -{}-min-confidence (\#428) & 2 & \textcolor{clean}{\textbf{yes}} \\
+\texttt{vulture-445de2c} & GRIEF & 2026-11-16$^\dagger$ & Skip directories ending in .py when collecting modules & 1 & \textcolor{clean}{\textbf{yes}} \\
+\texttt{vulture-fb70092} & RAT & 2026-12-10$^\dagger$ & Honor space-separated codes in noqa comments (\#457) & 2 & \textcolor{clean}{\textbf{yes}} \\
+\texttt{click-c53d373} & INVARIANT & 2026-10-06$^\dagger$ & Fix \texttt{show\_envvar} output for a sequence or an empty \texttt{envvar} & 7 & \textcolor{scuff}{partial} \\
+\texttt{click-c4dd0cd} & INVARIANT & 2026-10-31$^\dagger$ & Stop passing a deprecated command's help text through \texttt{gettext} & 1 & \textcolor{clean}{\textbf{yes}} \\
+\texttt{click-90a2973} & MEGACOOK & 2026-11-06$^\dagger$ & Add \texttt{context\_settings} parameter to \texttt{CliRunner.invoke} & 24 & \textcolor{scuff}{partial} \\
+\texttt{click-7e2545f} & INVARIANT & 2026-11-18$^\dagger$ & Fix name clash after normalization such that name becomes unreachable & 2 & \textcolor{rage}{no} \\
+\texttt{flake8-bdcd5c2} & RAT & 2024-08-04 & Handle escaped braces in f-strings & 1 & \textcolor{clean}{\textbf{yes}} \\
+\texttt{flake8-f35737a} & 200 CARS & 2025-02-16 & avoid starting unnecessary processes when file count is limited & 1 & \textcolor{clean}{\textbf{yes}} \\
+\texttt{flake8-5563d9b} & GRIEF & 2026-11-04$^\dagger$ & preserve filename in SyntaxWarnings & 1 & \textcolor{clean}{\textbf{yes}} \\
+\texttt{isort-48674a7} & INVARIANT & 2026-12-02$^\dagger$ & Ignore settings path overrides inside find\_all\_configs & 1 & \textcolor{clean}{\textbf{yes}} \\
+\texttt{isort-9893c7b} & INVARIANT & 2026-12-02$^\dagger$ & Apply command line options with -{}-resolve-all-configs & 1 & \textcolor{clean}{\textbf{yes}} \\
+\texttt{isort-dff8e81} & RAT & 2026-12-03$^\dagger$ & Emit semicolon-introducing continuations unchanged & 4 & \textcolor{scuff}{partial} \\
+\texttt{isort-8f088ca} & RAT & 2026-12-03$^\dagger$ & Preserve trailing comments for aliased imports & 3 & \textcolor{rage}{no} \\
+\texttt{isort-e45081c} & RAT & 2026-12-03$^\dagger$ & Keep a plain import that shares its line with an alias & 1 & \textcolor{rage}{no} \\
+\texttt{isort-8b43e2c} & RAT & 2026-12-07$^\dagger$ & Preserve trailing comments after non-ASCII literals & 2 & \textcolor{scuff}{partial} \\
+\texttt{pycodestyle-37c9f60} & RAT & 2024-08-04 & adjust logical line for FSTRING\_MIDDLE brace escaping & 1 & \textcolor{clean}{\textbf{yes}} \\
+\texttt{pycodestyle-875e20f} & INVARIANT & 2026-08-16$^\dagger$ & prevent reading unrelated configuration due to commonprefix & 1 & \textcolor{clean}{\textbf{yes}} \\
+\texttt{pyflakes-a6e8a11} & INVARIANT & 2026-09-22$^\dagger$ & detect python3t and remove detection for python3m and pythonu (\#897) & 1 & \textcolor{clean}{\textbf{yes}} \\
+\texttt{pyflakes-5f2af95} & RAT & 2026-10-07$^\dagger$ & handle runtime types for NamedTuple / TypedDict arg 1 (\#907) & 2 & \textcolor{clean}{\textbf{yes}} \\
+\bottomrule
+\end{xltabular}
+}
+\noindent{\footnotesize $^\dagger$ committed on or after 2026-07-01 (post-cutoff). \emph{partial}: some but not all \fp{} tests pass.}
+
+\section{Instance and submission format}
+\label{app:schema}
+\noindent
+\begin{tabularx}{\linewidth}{@{}>{\ttfamily\footnotesize}l X@{}}
+\toprule
+\normalfont Field & Meaning \\
+\midrule
+instance\_id & \texttt{owner\_\_repo-<10 hex>}, for example \texttt{PyCQA\_\_isort-48674a7ba7} \\
+repo, base\_commit & upstream repository and the parent commit of the fix \\
+problem\_statement & maintainer's commit subject, verbatim \\
+patch & gold source patch (hidden) \\
+test\_patch & hidden test changes applied at evaluation \\
+FAIL\_TO\_PASS & tests that must go from failing to passing \\
+PASS\_TO\_PASS & tests that must stay passing \\
+track, post\_cutoff & track tag; committed on or after 2026-07-01 \\
+commit\_url, created\_at & provenance \\
+\bottomrule
+\end{tabularx}
+
+\medskip
+\noindent A submission is a JSONL file with one object per task:
+\begin{center}\footnotesize\texttt{\{"instance\_id": "PyCQA\_\_isort-48674a7ba7", "model\_patch": "<unified diff>"\}}\end{center}
+\noindent Score it with:
+\begin{center}\footnotesize\texttt{python3 harness/evaluate.py xqc-bench-lite.jsonl predictions.jsonl out.json}\end{center}
+
+\end{document}
