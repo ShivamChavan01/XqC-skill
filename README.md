@@ -2,7 +2,7 @@
 
 # xqc-swarm
 
-Parallel Claude agents for real codebases. One feature, split into departments, each on its own git worktree, merged only when tests pass and a second agent has reviewed it.
+Parallel AI agents for real codebases. Works with Claude Code, Codex, Cursor, Gemini CLI and anything that reads SKILL.md. One feature, split into departments, each on its own git worktree, merged only when tests pass and a second agent has reviewed it.
 
 Named after xQc's December 2026 streams where he built a Roblox game by yelling at 30 Claude agents. Those streams showed how fun swarming is. They also showed everything that goes wrong: agents editing the same files, no git, no tests, and a swarm big enough to crash his PC. This skill keeps the fun part and fixes the rest.
 
@@ -20,7 +20,7 @@ Named after xQc's December 2026 streams where he built a Roblox game by yelling 
 
 ## Install
 
-### Easiest: paste this into Claude Code
+### Claude Code: paste this
 
 Open Claude Code in any project and paste:
 
@@ -41,6 +41,30 @@ Download [SKILL.md](SKILL.md), then add it as a skill in Claude's settings. Or p
 ```
 Read this skill and follow it for the rest of our chat: https://github.com/ShivamChavan01/XqC-skill/blob/main/SKILL.md
 Use it automatically for everything I ask you to build or fix. Swarm when the task needs it, solo when it doesn't. I'm not typing commands.
+```
+
+### Codex
+
+Paste into Codex CLI or the Codex app:
+
+```
+Install the xqc-swarm skill: clone https://github.com/ShivamChavan01/XqC-skill into ~/.agents/skills/xqc-swarm (create the folder if needed), confirm SKILL.md is there, then tell me it's ready.
+```
+
+Or manually:
+
+```bash
+git clone https://github.com/ShivamChavan01/XqC-skill ~/.agents/skills/xqc-swarm
+```
+
+For one repo only, clone it into `.agents/skills/xqc-swarm` inside the project. Restart Codex if it doesn't show up in `/skills`.
+
+### Cursor, Gemini CLI, anything else
+
+Clone the repo somewhere, then add this line to your project's `AGENTS.md` (or `GEMINI.md`, or a Cursor rule):
+
+```
+Follow the instructions in path/to/xqc-swarm/SKILL.md whenever I ask to build or fix something, and always when I say swarm.
 ```
 
 ### Manual
