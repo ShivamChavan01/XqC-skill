@@ -44,6 +44,7 @@ okay so I want order history, people should filter by date and status, swarm it
 - **Independent review.** A fresh agent that didn't write the code reviews every branch before it merges.
 - **Merge queue.** Rebase, full test run, merge one at a time. Red gets reverted and sent back.
 - **Resumable.** Plan and board live in `.swarm/`, so a crashed session picks up where it left off.
+- **Low-token handover.** A ~500 token handover card of pointers (commit hash, branches, next 3 moves, open risks, verify command) updated every wave. Switch models or sessions and the new agent gets full context without reading the old chat.
 - **Tiers.** MVP, then v1, then polish. Only moves up on a green main.
 - **Ships a PR description.** Per-department changes, tests added, how to test manually.
 

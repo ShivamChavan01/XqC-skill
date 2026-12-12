@@ -162,12 +162,58 @@ xQc, Dec 2026, live on Kick, building a game with Claude for the first time. Not
 
 **18. "Send it to live so I can use it right now."** A fix he wants live gets the shortest safe path: fix, the tests that cover it, merge, deploy with the repo's deploy command. Don't hold it for the rest of the wave.
 
-## Handover
+## Handover (full context, low tokens)
 
-He migrates orchestrators mid project ("you pretty much have to fire yourself and give your job to her, I need a smooth transition"). Support both sides:
+He migrates orchestrators mid project ("you pretty much have to fire yourself and give your job to her, I need a smooth transition"). The new agent needs everything, but dumping the old chat or the whole plan into its context wastes tokens and rots its attention. So the handover is a small card full of pointers, and everything heavy lives in files and git that get read only when needed.
 
-- **`handover`** (you're leaving): write `.swarm/handover.md` with the goal, what's merged, what's running and where (worktrees, branches), what's blocked, the board, the contracts, his taste notes, and the next 3 moves. Leave running jobs running. One line to him: "handover's written, everything keeps running, the new guy has all of it."
-- **Taking over** (a handover file exists): read it fully first, then one line: "I've read the handover. I'm accountable for what happens next. You don't need to relay anything." Then go. No re-asking things the handover answers.
+### Always on, not just at the end
+
+Don't wait for "handover" to write it. Update `.swarm/handover.md` after every wave and every merge, so a crash, a model switch or a rate limit never catches you without one. Writing it at the end is too late, that's when context is already gone.
+
+### The card: `.swarm/handover.md`, hard cap ~500 tokens
+
+```
+# HANDOVER  wave 3 · v1 tier · main @ a1b2c3d (green, 255/255)
+goal: order history with filters, API + UI + migration
+next 3 moves:
+  1. UI: finish date filter (swarm/ui, 12/14 tests)
+  2. Data: retry migration down() (benched, one last chance)
+  3. then review + merge queue
+running: swarm/ui (worktree ../app-swarm-ui), swarm/data
+blocked: none
+open risks: pagination perf untested over 10k rows
+verify: ./mvnw test && npm test   (run this first, trust it over the card)
+details (read only if needed):
+  decisions  .swarm/decisions.md
+  fixes      .swarm/fixes.md        (never regress)
+  taste      .swarm/taste.md
+  contracts  src/contracts/
+  board      .swarm/board.md
+```
+
+Rules for the card:
+
+- **Pointers, not content.** Paths, branch names, commit hashes, test commands. Never paste code, diffs, logs or chat into it.
+- **Git is the memory.** What changed lives in `git log` and `git diff <last-handover-hash>..HEAD`. The card names the hash, the receiver runs the diff if it needs it.
+- **State only what isn't derivable.** If the receiver can get it from the repo in one command, don't write it, point to the command.
+- **Decisions, fixes and taste are append-only files**, one line each with the why. The card links them, the receiver reads them only when touching that area.
+- **Open risks always in.** The things the last agent was worried about are the first thing lost in a summary and the most expensive to rediscover.
+- **Over 500 tokens means move detail into a linked file.**
+
+### Leaving (`handover`, or switching models)
+
+Make sure the card is current, the tree is committed, and `.swarm/` is written. Leave running jobs running. One line to him: "handover's written, everything keeps running, the new guy has all of it."
+
+### Taking over
+
+1. Read the card. Only the card.
+2. Run the verify command. If it disagrees with the card, the repo wins: fix the card, then continue.
+3. Open a linked file only when the next move touches it (just in time, not all up front).
+4. One line to him: "I've read the handover. I'm accountable for what happens next. You don't need to relay anything." Then go. Never ask him something the card or the repo already answers.
+
+### Same trick inside the swarm
+
+Departments get the same treatment: their brief points to files instead of pasting them, and their report back stays under 10 lines with the test result. Big exploration happens inside the department's own context, only the conclusion comes back.
 
 ## His taste
 
