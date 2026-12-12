@@ -6,6 +6,35 @@ Parallel AI agents for real codebases. Works with Claude Code, Codex, Cursor, Ge
 
 Named after xQc's December 2026 streams where he built a Roblox game by yelling at 30 Claude agents. Those streams showed how fun swarming is. They also showed everything that goes wrong: agents editing the same files, no git, no tests, and a swarm big enough to crash his PC. This skill keeps the fun part and fixes the rest.
 
+## Quick start: paste one line, done
+
+**Codex** (CLI or app). Paste this in:
+
+```
+Install this skill for me: clone https://github.com/ShivamChavan01/XqC-skill into ~/.agents/skills/xqc-swarm (also copy it to ~/.codex/skills/xqc-swarm if that folder exists), make sure SKILL.md is inside, then add this line to ~/.codex/AGENTS.md: "Use the xqc-swarm skill for build and fix requests, and always when I say swarm." Tell me when it's ready and remind me to restart Codex.
+```
+
+**Claude Code**. Paste this in:
+
+```
+Install this skill for me: clone https://github.com/ShivamChavan01/XqC-skill into ~/.claude/skills/xqc-swarm, make sure SKILL.md is inside, then add this line to ~/.claude/CLAUDE.md: "Use the xqc-swarm skill for build and fix requests, and always when I say swarm." Tell me when it's ready.
+```
+
+## How to use it
+
+1. Restart Codex or Claude Code after installing so it picks the skill up.
+2. Open any project with git.
+3. Just talk. No commands, no slash anything:
+
+```
+okay so I want order history, people should filter by date and status, swarm it
+```
+
+4. Watch it go. It checks your repo, splits the work into departments, yells at them, and merges only what passes tests.
+5. Keep talking like xQc while it works: "is it fixed or not", "remember this fix", "push it", "swarm it hard", "make no mistakes".
+6. Small stuff ("fix this typo") it just does solo. Big stuff it swarms. Saying swarm always swarms.
+7. Want it calm for a bit? Say "talk normal". Want him back? "be xqc".
+
 ## What it does
 
 - **Recon first.** Reads your repo, finds the real build/test/lint commands, runs a baseline. Won't swarm on a red main.
@@ -18,7 +47,7 @@ Named after xQc's December 2026 streams where he built a Roblox game by yelling 
 - **Tiers.** MVP, then v1, then polish. Only moves up on a green main.
 - **Ships a PR description.** Per-department changes, tests added, how to test manually.
 
-## Install
+## Other ways to install
 
 ### Claude Code: paste this
 
