@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 640" width="1280" height="640">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#07070b"/>
+      <stop offset="1" stop-color="#12101c"/>
+    </linearGradient>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#53fc18"/>
+      <stop offset="1" stop-color="#b6ff7a"/>
+    </linearGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#ffffff" stroke-opacity="0.04"/>
+    </pattern>
+  </defs>
+  <rect width="1280" height="640" fill="url(#bg)"/>
+  <rect width="1280" height="640" fill="url(#grid)"/>
+
+  <!-- live pill -->
+  <rect x="64" y="56" width="128" height="40" rx="8" fill="#e5172b"/>
+  <circle cx="88" cy="76" r="7" fill="#fff"/>
+  <text x="104" y="84" font-family="DejaVu Sans Mono, monospace" font-size="22" font-weight="700" fill="#fff">LIVE</text>
+  <text x="212" y="84" font-family="DejaVu Sans Mono, monospace" font-size="20" fill="#8a8a99">wave 2  ·  cap 3/3  ·  main green</text>
+
+  <!-- title -->
+  <text x="60" y="230" font-family="DejaVu Sans, sans-serif" font-size="150" font-weight="900" fill="url(#g)" letter-spacing="-4">xqc-swarm</text>
+  <text x="66" y="290" font-family="DejaVu Sans, sans-serif" font-size="31" font-weight="600" fill="#e8e8f0">parallel Claude agents. test-gated. make no mistakes.</text>
+
+  <!-- board -->
+  <rect x="64" y="340" width="760" height="240" rx="14" fill="#0d0d14" stroke="#2a2a3a"/>
+  <g font-family="DejaVu Sans Mono, monospace" font-size="22" xml:space="preserve">
+    <text x="92" y="384" fill="#6b6b80">DEPT      STATUS     TESTS     LAST</text>
+    <text x="92" y="424" fill="#e8e8f0">API       <tspan fill="#53fc18">done</tspan>       41/41     reviewed, merged</text>
+    <text x="92" y="460" fill="#e8e8f0">UI        <tspan fill="#53fc18">cooking</tspan>    12/14     form WIP</text>
+    <text x="92" y="496" fill="#e8e8f0">Data      <tspan fill="#ff5c5c">benched</tspan>    fail      strike 2</text>
+    <text x="92" y="532" fill="#e8e8f0">Tests     <tspan fill="#ffcc33">blocked</tspan>    -         contract change?</text>
+    <text x="92" y="562" fill="#6b6b80" font-size="18">&gt; merge queue: rebase api, 255/255 green, merged.</text>
+  </g>
+
+  <!-- yell -->
+  <g transform="translate(870 352) rotate(-4)">
+    <rect width="350" height="216" rx="14" fill="#53fc18"/>
+    <text x="24" y="58" font-family="DejaVu Sans, sans-serif" font-size="34" font-weight="900" fill="#07070b">GET EVERYBODY</text>
+    <text x="24" y="102" font-family="DejaVu Sans, sans-serif" font-size="34" font-weight="900" fill="#07070b">BACK TO WORK</text>
+    <text x="24" y="146" font-family="DejaVu Sans, sans-serif" font-size="34" font-weight="900" fill="#07070b">BEFORE I GET</text>
+    <text x="24" y="190" font-family="DejaVu Sans, sans-serif" font-size="34" font-weight="900" fill="#07070b">REALLY MAD</text>
+  </g>
+</svg>
