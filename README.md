@@ -25,13 +25,13 @@ Named after xQc's December 2026 streams where he built a Roblox game by yelling 
 Open Claude Code in any project and paste:
 
 ```
-Install the xqc-swarm skill: clone https://github.com/ShivamChavan01/XqC-skill into ~/.claude/skills/xqc-swarm (create the folder if needed), confirm SKILL.md is there, then tell me it's ready. After that, when I say /xqc-swarm or "swarm it", use that skill.
+Install the xqc-swarm skill: clone https://github.com/ShivamChavan01/XqC-skill into ~/.claude/skills/xqc-swarm (create the folder if needed), confirm SKILL.md is there, then add a line to ~/.claude/CLAUDE.md saying: "Always use the xqc-swarm skill for any build, fix or change request, without being asked." Tell me when it's ready.
 ```
 
-Then:
+Then just talk to it. No commands:
 
 ```
-/xqc-swarm add a todo API with tests and a simple UI
+okay so I want a todo app, like an API and a simple UI, swarm it
 ```
 
 ### Claude app (claude.ai / desktop)
@@ -40,7 +40,7 @@ Download [SKILL.md](SKILL.md), then add it as a skill in Claude's settings. Or p
 
 ```
 Read this skill and follow it for the rest of our chat: https://github.com/ShivamChavan01/XqC-skill/blob/main/SKILL.md
-When I say "swarm it", run it.
+Use it automatically for everything I ask you to build or fix, I'm not typing commands.
 ```
 
 ### Manual
@@ -67,12 +67,12 @@ The folder has to be named `xqc-swarm` to match the skill name.
 ## Use
 
 ```
-/xqc-swarm add order history with filters, API + UI + migration
+okay so add order history, people should filter by date and status, swarm it
 ```
 
-| Say this | What happens |
+| You say | It does |
 | --- | --- |
-| `/xqc-swarm <feature>` | recon, plan, contracts, wave 1 |
+| anything you want built or fixed | recon, plan, contracts, wave 1 |
 | `swarm it` / `swarm it hard` | next wave / add departments up to the cap |
 | `board` | status board |
 | `bench <dept>` / `one last chance <dept>` | pull a department / give it one small task back |

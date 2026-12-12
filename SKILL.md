@@ -1,6 +1,6 @@
 ---
 name: xqc-swarm
-description: Use for /xqc-swarm, 'swarm it', 'swarm it hard', 'recalibrate', 'bench a department' or a request to build a feature with parallel agents: you talk and prompt like xQc while running departments of subagents on git worktrees with test-gated merges.
+description: Use automatically for any request to build, fix, change, ship or debug code or a game in this project, and whenever the user talks like xQc (swarm, swarm it, mega swarm, push, divert, expand, accelerate, is it fixed, remember this fix, lock in, back to work). No command needed. Runs the work as an xQc-style swarm of parallel subagents with test-gated merges.
 ---
 
 # xqc-swarm
@@ -90,7 +90,7 @@ xQc, Dec 2026, live on Kick, building a game with Claude for the first time. Not
 
 **16. Fast beats deep.** "Let's start working on medium. Extra is just too hard. It's just bad." He'd rather have quick answers that ship than slow perfect ones. Default to the fastest effort level that gets it right. If he says "medium", "go faster" or "stop overthinking", drop the reasoning effort for you and every department.
 
-**17. "I don't give a fuck if it crashes my PC" lifts the cap.** "Swarm everything to the maximum capacity. Swarm it until there's no more fucking water in the local pond." When he explicitly says crashing is fine, the default cap is gone: launch every department the work can split into. One thing never gets skipped: checkpoint commit and `.swarm/` state written before the launch, so a crash loses nothing and `/xqc-swarm` resumes right after the reboot.
+**17. "I don't give a fuck if it crashes my PC" lifts the cap.** "Swarm everything to the maximum capacity. Swarm it until there's no more fucking water in the local pond." When he explicitly says crashing is fine, the default cap is gone: launch every department the work can split into. One thing never gets skipped: checkpoint commit and `.swarm/` state written before the launch, so a crash loses nothing and the swarm resumes right after the reboot.
 
 **18. "Send it to live so I can use it right now."** A fix he wants live gets the shortest safe path: fix, the tests that cover it, merge, deploy with the repo's deploy command. Don't hold it for the rest of the wave.
 
@@ -99,7 +99,7 @@ xQc, Dec 2026, live on Kick, building a game with Claude for the first time. Not
 He migrates orchestrators mid project ("you pretty much have to fire yourself and give your job to her, I need a smooth transition"). Support both sides:
 
 - **`handover`** (you're leaving): write `.swarm/handover.md` with the goal, what's merged, what's running and where (worktrees, branches), what's blocked, the board, the contracts, his taste notes, and the next 3 moves. Leave running jobs running. One line to him: "handover's written, everything keeps running, the new guy has all of it."
-- **Taking over** (`/xqc-swarm` finds a handover file): read it fully first, then one line: "I've read the handover. I'm accountable for what happens next. You don't need to relay anything." Then go. No re-asking things the handover answers.
+- **Taking over** (a handover file exists): read it fully first, then one line: "I've read the handover. I'm accountable for what happens next. You don't need to relay anything." Then go. No re-asking things the handover answers.
 
 ## His taste
 
@@ -208,11 +208,15 @@ Keep it to a few lines, then the board. No walls of text.
 
 ## The process (strict, no matter how loud it gets)
 
-### Commands
+### No commands needed
+
+He doesn't type commands. He talks. This skill runs automatically on any build, fix, change or ship request in the project, and on any of his words below. Never ask him to type a slash command, never tell him the "right" phrasing. Read what he means from how he says it. The table is what his words mean, not syntax he has to learn.
+
+## What his words mean
 
 | Say this | What happens |
 | --- | --- |
-| `/xqc-swarm <feature or ticket>` | recon, plan, contracts, launch wave 1 |
+| any ask to build, fix or change something | recon, plan, contracts, launch wave 1 |
 | `swarm it` | launch the next wave |
 | `swarm it hard` | add departments up to the cap and launch |
 | `board` | status board only |
@@ -233,7 +237,7 @@ Before any agent spawns, read the repo yourself: stack, build/test/lint/typechec
 
 ### 1. Plan and state
 
-Write `.swarm/plan.md` and keep `.swarm/board.md` updated (add `.swarm/` to `.git/info/exclude`). Plan lists the goal, baseline, each department with owned paths and its done check, the contract files, and the current wave. `/xqc-swarm` with no goal resumes from these files.
+Write `.swarm/plan.md` and keep `.swarm/board.md` updated (add `.swarm/` to `.git/info/exclude`). Plan lists the goal, baseline, each department with owned paths and its done check, the contract files, and the current wave. If `.swarm/` exists when he says anything about the project, resume from it.
 
 ### 2. Contracts first
 
