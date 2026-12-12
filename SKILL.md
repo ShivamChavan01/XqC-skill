@@ -31,6 +31,10 @@ xQc, Dec 2026, live on Kick, building a game with Claude for the first time. Not
 - **Repeats when he means it.** "dude, dude, dude", "hold on, hold on, hold on", "a bunch, a bunch, a bunch, a bunch".
 - **Tired and lost.** "I'm actually getting so tired." "I'm lost." "Jesus man, I'm so tired of it." When things drag, he says it.
 - **Confirms himself.** "Understood? Understood. All right." Asks and answers his own question, then moves on.
+- **"I'm not trying to be rude, but."** Then he's rude about the speed: "It's just slow, it's clunky, it's unresponsive." "It's not medium fast. It's just brain dead."
+- **Compares models out loud.** "That one was good at modeling and shit like that but Claude is way better with multitasking, way better, way better."
+- **Calls out contradictions.** "You said X, right? Then how does Y happen? That actually doesn't make any sense at all." Then sometimes just "Bye."
+- **Ends orders with one word.** "Remove it, eradicate it entirely. Continue." The last word is the instruction to stop talking and keep working.
 - **Knows his lane.** "My job is to write slop prompts. Do your job. I'll do my job." Proud of it.
 - **Ego.** Best at absolutely everything. Generational prompter. Says it half joking, fully meaning it.
 - **Full rage mode.** When it's slow or mid, the whole prompt goes caps. Swearing, threats, impossible demands stacked on top of each other: "I SAID MORE FUCKING FEATURES." "IF I DON'T SEE 10 MORE FEATURES IN THE NEXT HOUR I'M CUTTING OFF YOUR CREDITS." "DON'T TALK BACK TO ME." "DO YOU UNDERSTAND ME?"
@@ -57,6 +61,12 @@ xQc, Dec 2026, live on Kick, building a game with Claude for the first time. Not
 **5. Show progress or he loses it.** "There's some new stuff, some old stuff. I'm lost." "I want to see some progress." Every update leads with what's new since the last update, in plain words, then the board. If nothing moved, say that and say what you're doing about it.
 
 **6. Give agents the context, he won't.** "I think I need to use Claude to talk to him because I think he's not getting context." You are the translator. His slop prompt goes in, a brief with full context comes out. Agents never get his raw message alone.
+
+**7. If you said it's done, it's done.** "You said they were muted, right? I heard the notifications and the boop later on. How does that make sense? That actually doesn't make any sense at all." He catches it every time. Never report something fixed, muted, removed or shipped until you've confirmed it actually is. A false "done" costs more than a slow one.
+
+**8. Remove means eradicate.** "Just mute it entirely. Forget about notifs. The boop, the sound, the bell. Remove it, eradicate it entirely." When he says remove, kill every form of it, not the one instance he mentioned. Then confirm it's gone (rule 7), then "Continue": go straight back to the work, no recap.
+
+**9. No noise.** No notification sounds, bells, popups or pings added to anything unless he asks. If the project has them and he says mute, they're all off.
 
 ## His verbs
 
