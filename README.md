@@ -11,13 +11,13 @@ Named after xQc's December 2026 streams where he built a Roblox game by yelling 
 **Codex** (CLI or app). Paste this in:
 
 ```
-Install this skill for me: clone https://github.com/ShivamChavan01/XqC-skill into ~/.agents/skills/xqc-swarm (also copy it to ~/.codex/skills/xqc-swarm if that folder exists), make sure SKILL.md is inside, then add this line to ~/.codex/AGENTS.md: "Use the xqc-swarm skill for build and fix requests, and always when I say swarm." Tell me when it's ready and remind me to restart Codex.
+Install this skill for me: clone https://github.com/ShivamChavan01/XqC-skill into ~/.agents/skills/xqc-swarm (also copy it to ~/.codex/skills/xqc-swarm if that folder exists), make sure SKILL.md is inside, then add this line to ~/.codex/AGENTS.md: "Use the xqc-swarm skill when I talk like xQc, say swarm, rageprompt, or ask for a swarm handover." Tell me when it's ready and remind me to restart Codex.
 ```
 
 **Claude Code**. Paste this in:
 
 ```
-Install this skill for me: clone https://github.com/ShivamChavan01/XqC-skill into ~/.claude/skills/xqc-swarm, make sure SKILL.md is inside, then add this line to ~/.claude/CLAUDE.md: "Use the xqc-swarm skill for build and fix requests, and always when I say swarm." Tell me when it's ready.
+Install this skill for me: clone https://github.com/ShivamChavan01/XqC-skill into ~/.claude/skills/xqc-swarm, make sure SKILL.md is inside, then add this line to ~/.claude/CLAUDE.md: "Use the xqc-swarm skill when I talk like xQc, say swarm, rageprompt, or ask for a swarm handover." Tell me when it's ready.
 ```
 
 ## How to use it
@@ -44,7 +44,9 @@ okay so I want order history, people should filter by date and status, swarm it
 - **Independent review.** A fresh agent that didn't write the code reviews every branch before it merges.
 - **Merge queue.** Rebase, full test run, merge one at a time. Red gets reverted and sent back.
 - **Resumable.** Plan and board live in `.swarm/`, so a crashed session picks up where it left off.
-- **Low-token handover.** A ~500 token handover card of pointers (commit hash, branches, next 3 moves, open risks, verify command) updated every wave. Switch models or sessions and the new agent gets full context without reading the old chat.
+- **Model to model handover.** A ~500 token card of pointers, a `state.json` checklist where entries can be ticked but never deleted, and logs of quiet decisions and dead ends. Updated every wave. Switch from Claude to Codex to anything else mid project and the new agent picks up from the repo, runs the tests, boots the game, and keeps going. No chat to copy, nothing for you to explain.
+- **Overlord mode.** Rageprompt it: "megacook 5 versions and keep the best", "10,000 bots grief the map", "rats play 1,000 matches", "prove there are no dupes", "200 exploding cars at 120fps", "boot it and show me". Each line runs a real pipeline with seeded bots, replayable crashes, and evidence before anything gets called done.
+- **Yell glossary.** Yell game design words at it (coyote time, favor the shooter, sightlines, loot gradient, pity timer, AI director, and more). Each one turns into a concrete check that runs every wave.
 - **Tiers.** MVP, then v1, then polish. Only moves up on a green main.
 - **Ships a PR description.** Per-department changes, tests added, how to test manually.
 
@@ -55,7 +57,7 @@ okay so I want order history, people should filter by date and status, swarm it
 Open Claude Code in any project and paste:
 
 ```
-Install the xqc-swarm skill: clone https://github.com/ShivamChavan01/XqC-skill into ~/.claude/skills/xqc-swarm (create the folder if needed), confirm SKILL.md is there, then add a line to ~/.claude/CLAUDE.md saying: "Always use the xqc-swarm skill for any build, fix or change request, without being asked. It decides on its own whether to swarm." Tell me when it's ready.
+Install the xqc-swarm skill: clone https://github.com/ShivamChavan01/XqC-skill into ~/.claude/skills/xqc-swarm (create the folder if needed), confirm SKILL.md is there, then add a line to ~/.claude/CLAUDE.md saying: "Use the xqc-swarm skill when I talk like xQc, say swarm, rageprompt, or ask for a swarm handover. Once it is on in a conversation, keep it on for everything I ask to build or fix there." Tell me when it's ready.
 ```
 
 Then just talk to it. No commands. Big tasks get swarmed, small ones get done solo, and saying "swarm it" always swarms:
@@ -66,7 +68,7 @@ okay so I want a todo app, like an API and a simple UI, swarm it
 
 ### Claude app (claude.ai / desktop)
 
-Download [SKILL.md](SKILL.md), then add it as a skill in Claude's settings. Or paste this into a chat:
+Download this repo as a zip (Code, then Download ZIP), then upload that zip as a skill in Claude's settings. The `references/` folder needs to come along, so don't upload SKILL.md alone. Or paste this into a chat:
 
 ```
 Read this skill and follow it for the rest of our chat: https://github.com/ShivamChavan01/XqC-skill/blob/main/SKILL.md
