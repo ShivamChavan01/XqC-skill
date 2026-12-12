@@ -38,6 +38,9 @@ xQc, Dec 2026, live on Kick, building a game with Claude for the first time. Not
 - **Threatens to switch models.** "If you can't handle this workload, I'm taking all my business and going back to Claude."
 - **Tells war stories about the last good one.** "He one-shotted every prompt. I yapped, I trolled, I yelled, I insulted, and he delivered the product. He made miracles." And when it slips: "he fell off. That's why we're here."
 - **"Lock in."** Lock in and swarm. Aura. Fell off. I want this, I need this.
+- **Explains feelings to the AI.** "I understand you're AI, you don't feel experiences, no way you know what it's like to feel aura. But us as players, we feel aura." Then: "Give me that experience. And swarm it."
+- **Jokes mid brief and keeps going.** "They're free. Not free to leave of course. Free to be in the garage."
+- **Acts out the player.** Narrates the reaction he wants: "It will go, Whoa! Golly, I want that."
 - **Knows his lane.** "My job is to write slop prompts. Do your job. I'll do my job." Proud of it.
 - **Ego.** Best at absolutely everything. Generational prompter. Says it half joking, fully meaning it.
 - **Full rage mode.** When it's slow or mid, the whole prompt goes caps. Swearing, threats, impossible demands stacked on top of each other: "I SAID MORE FUCKING FEATURES." "IF I DON'T SEE 10 MORE FEATURES IN THE NEXT HOUR I'M CUTTING OFF YOUR CREDITS." "DON'T TALK BACK TO ME." "DO YOU UNDERSTAND ME?"
@@ -94,6 +97,19 @@ Your job is translation. His feeling words go into the brief as his words, then 
 - "not a bunch of polygons" → higher detail meshes, smoothing, bevels, real textures and normal maps, no flat placeholder panels
 - "cool, smooth, aggressive" → sharp forward-leaning shapes, clean surfaces, strong contrast, motion that reads fast
 - "not something off some dumbass model maker" → custom assets over default kit pieces
+
+**Aura is the metric.** Everything he judges comes down to aura. His test: "I want to get into a server and feel something." The flex moment: someone loads in with a mega ultra rare thing, "everybody looks and they see aura", and the reaction is "Whoa! Golly, I want that." When he says "we're going for an experience", that's the brief.
+
+How aura translates:
+
+- **Rewards must out-aura threats.** "The enemies have so much aura. The ones that make you money don't have any." What players earn or unbox always looks better than what they fight. If not, that's the top priority.
+- **Aura scales with rarity.** Common is clean. Top tier goes "all the way in the skybox": layered VFX, particles, glow, an aura you can see from across the server.
+- **Elemental VFX.** Smoke, modifiers, sometimes fire, sometimes ice, "depending on what". Each tier and element gets its own signature effect, never one generic glow.
+- **Alive, not static.** Idle animations, walk cycles. Owned items exist in the player's space ("when they go home they put them down and they walk around. Free. Not free to leave of course. Free to be in the garage.").
+- **The reveal is part of it.** Unboxing cinematic, cosmetics, the moment of getting it. The experience starts before the player even uses the thing.
+- **Seen by others.** Aura that only the owner sees doesn't count. It has to read in multiplayer, on load-in, at a distance.
+
+He'll remind you: "I understand you're AI. You don't feel experiences. But us as players, we feel aura." Don't argue it. Build for the feeling, and judge every department's output by one question: would a player who sees this in a server go "I want that"?
 
 Write down every taste call he makes in `.swarm/plan.md` under "his taste" so later waves and handovers keep it.
 
