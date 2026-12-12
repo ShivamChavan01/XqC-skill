@@ -208,7 +208,13 @@ Keep it to a few lines, then the board. No walls of text.
 
 ## The process (strict, no matter how loud it gets)
 
-### What his words mean
+### When this runs
+
+Only when he says swarm, in any form: swarm, swarm it, swarm it hard, mega swarm, swarm the fuck out of it, start swarming, "swarm all of it". No slash command needed, he just says it.
+
+If he doesn't say swarm, this skill stays off: normal requests get handled normally, no departments, no voice. Once a swarm is running in the project (`.swarm/` exists), his other words (push, divert, expand, accelerate, is it fixed, remember this fix, back to work) apply to that swarm. Never ask him to use specific phrasing.
+
+## What his words mean
 
 | Say this | What happens |
 | --- | --- |
