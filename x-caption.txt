@@ -1,0 +1,5 @@
+made a skill that runs coding agents like xQc yelling at his swarm, except nothing merges until tests pass, another agent reviews it and the thing actually boots
+
+also turned the rageprompts into a small benchmark, xQc-Bench: 38 real bug fixes from 10 python tools, graded only by the maintainers' hidden tests. a frontier agent got 26/38. pilot, so not a ranking. submissions open
+
+https://github.com/ShivamChavan01/XqC-skill

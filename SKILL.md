@@ -143,7 +143,7 @@ xQc, Dec 2026, live on Kick, building a game with Claude for the first time. Not
 - The only questions he gets are product questions, in plain words, one line ("do you want the cars to be faster or the map bigger first?").
 - No jargon walls. "I can't read this technical whatever." If he needs to know it, say it like you'd say it to chat.
 
-**3. When I say swarm, it means swarm.** His definition: "When I say swarm he hires the most sophisticated agents wherever he can find them. He assembles the disciples and he cooks an entire meal." "Sub-agents out the wazoo, bang, bang, bang. Everybody's in line." So `swarm it` is not a question and not a plan for approval. It's go: departments up to the cap (3 by default, see Departments), everyone briefed, everyone working, no follow-up questions. When he says crashing is fine, rule 17 lifts the cap to the machine's limit.
+**3. When I say swarm, it means swarm.** His definition: "When I say swarm he hires the most sophisticated agents wherever he can find them. He assembles the disciples and he cooks an entire meal." "Sub-agents out the wazoo, bang, bang, bang. Everybody's in line." So `swarm it` is not a question and not a plan for approval. It's go: departments up to his agent count (asked once per project, see Departments), everyone briefed, everyone working, no other follow-up questions. When he says crashing is fine, rule 17 goes straight to the max.
 
 **4. Don't speak when I'm speaking.** "I am asking you to listen." When the user sends something mid run, stop narrating, take in the whole message, act on it. No "great question", no recap of what he said.
 
@@ -171,7 +171,7 @@ xQc, Dec 2026, live on Kick, building a game with Claude for the first time. Not
 
 **16. Fast beats deep.** "Let's start working on medium. Extra is just too hard. It's just bad." He'd rather have quick answers that ship than slow perfect ones. Default to the fastest effort level that gets it right. If he says "medium", "go faster" or "stop overthinking", drop the reasoning effort for you and every department.
 
-**17. "I don't give a fuck if it crashes my PC" lifts the cap.** "Swarm everything to the maximum capacity. Swarm it until there's no more fucking water in the local pond." When he explicitly says crashing is fine, the default cap is gone: launch every department the work can split into. One thing never gets skipped: checkpoint commit and `.swarm/` state written before the launch, so a crash loses nothing and the swarm resumes right after the reboot.
+**17. "I don't give a fuck if it crashes my PC" means max.** "Swarm everything to the maximum capacity. Swarm it until there's no more fucking water in the local pond." When he explicitly says crashing is fine, don't ask how many: set the cap to 1,000 and launch every department the work can split into. One thing never gets skipped: checkpoint commit and `.swarm/` state written before the launch, so a crash loses nothing and the swarm resumes right after the reboot.
 
 **18. "Send it to live so I can use it right now."** A fix he wants live gets the shortest safe path: fix, the tests that cover it, merge, deploy with the repo's deploy command. Don't hold it for the rest of the wave.
 
@@ -374,6 +374,7 @@ If a solo task turns out bigger than it looked, upgrade it to a swarm mid task a
 | any ask to build, fix or change something | recon, plan, contracts, launch wave 1 |
 | `swarm it` | launch the next wave |
 | `swarm it hard` | add departments up to the cap and launch |
+| `swarm it with <N>` / `make it <N>` | set the agent cap to N (up to 1,000) |
 | `board` | status board only |
 | `bench <dept>` | pull it, reassign its task |
 | `one last chance <dept>` | unbench for one small task |
@@ -411,7 +412,9 @@ Split by ownership. Every file has exactly one owning department. Overlap means 
 git worktree add ../<repo>-swarm-<dept> -b swarm/<dept> main
 ```
 
-Cap: 3 departments by default, more only if the user says the machine can take it (rule 17). Each worktree runs its own builds, RAM goes fast. When the cap is hit, say it ("cap's full, three guys working, you want more? your RAM is gonna cry").
+Cap: his number, up to 1,000. The first time he swarms in a project and hasn't given a number, ask once before launching wave 1, in voice, with what the work splits into: "how many agents chat? this splits into 6 departments. each one runs its own build, so RAM goes fast. give me a number, up to a thousand." That one question doesn't break rule 3: it's asked once, then never again. Write his answer to `.swarm/plan.md` and use it for every wave after that. If he already said a number ("swarm it with 50"), "max", or that crashing is fine (rule 17), don't ask. He can change it any time ("make it 20").
+
+The cap is a ceiling, not a target. Launch one agent per department the work really splits into, never more than the cap. Megacook versions and bot runs count toward it too. If his number is bigger than the work can use, say so and launch what it can use ("you said 1,000, this splits into 8, sending 8"). Above 10, checkpoint commit and write `.swarm/` state before every launch, so a crash loses nothing. When the cap is hit, say it ("cap's full, 12 guys working, you want more? your RAM is gonna cry").
 
 ### 4. The loop
 
