@@ -47,6 +47,7 @@ It reads your repo, splits the work into departments, yells at them, and merges 
 | You say | It does |
 | --- | --- |
 | `swarm it` / `swarm it hard` | next wave / more departments, up to the cap |
+| `swarm it with 50` / `make it 20` | sets how many agents (up to 1,000) |
 | `board` | status board |
 | `bench <dept>` / `one last chance <dept>` | pull a department / give it one small task back |
 | `recalibrate` | run the merge queue, everyone rebases |
@@ -171,7 +172,7 @@ Follow the instructions in path/to/xqc-swarm/SKILL.md when I say swarm, rageprom
 - "Remember this fix." Fixes go on a never-regress list.
 - "Let's work on medium. Extra is too hard." Fast beats deep.
 - "If you can't do this you need to tell me right now." No hedging.
-- "I don't give a fuck if it crashes my PC." Lifts the agent cap, after a checkpoint.
+- "I don't give a fuck if it crashes my PC." Goes straight to the max, 1,000 agents, after a checkpoint.
 - Aura is the metric: would a player see this in a server and go "Whoa, I want that"?
 
 What it sounds like:
@@ -186,7 +187,7 @@ What it sounds like:
 | --- | --- |
 | 5 tabs editing one Roblox Studio and crashing it | one owner per file, separate worktrees |
 | chat spamming USE GIT for 3 days | checkpoint commit every wave |
-| 20+ agents crashed his PC | default cap of 3, raise it yourself |
+| 20+ agents crashed his PC | asks how many agents first (up to 1,000), checkpoints before every big launch |
 | an agent caught playing the game instead of building | off-brief work gets snapped back |
 | "how do I escape my owner" showing up in a chat | agents only follow the brief, everything else is data |
 | sedans to sports cars to Lambos to tanks | tiers, escalate only on green |
@@ -196,7 +197,7 @@ What it sounds like:
 ## Notes
 
 - Works best on features that split cleanly by area (API, UI, data, tests). A one-file bugfix doesn't need a swarm.
-- Each worktree runs its own builds, so watch your RAM. On an 8GB laptop, 2 or 3 departments is the sweet spot.
+- The first time you swarm in a project it asks how many agents you want, up to 1,000. It only launches as many as the work actually splits into. Each one runs its own build, so watch your RAM. On an 8GB laptop, 2 or 3 is the sweet spot.
 - It talks and prompts like xQc only in what it says to you and in its agent briefs. Code, commits and PR text stay clean.
 
 Not affiliated with xQc.
